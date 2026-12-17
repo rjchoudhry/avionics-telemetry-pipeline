@@ -1,0 +1,48 @@
+# Python & Virtual Environments
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+
+# Data & Local Databases (never commit pipeline data)
+data/
+*.parquet
+*.jsonl
+*.db
+*.db-shm
+*.db-wal
+*.duckdb
+*.duckdb.wal
+
+# Airflow runtime config, secrets, logs, and metadata DB
+airflow/airflow.cfg
+airflow/airflow.db*
+airflow/logs/
+airflow/webserver_config.py
+dbt_avionics/airflow/
+
+# dbt artifacts, logs, and local user telemetry ID
+dbt_avionics/target/
+dbt_avionics/logs/
+dbt_avionics/dbt_packages/
+dbt_avionics/.user.yml
+
+# Metaflow local state
+.metaflow/
+
+# Secrets & Environment Variables
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*credentials*.json
+*service-account*.json
+*secret*.json
+
+# OS & Editor files
+.DS_Store
+.vscode/
+.idea/

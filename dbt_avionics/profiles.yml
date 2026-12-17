@@ -1,0 +1,7 @@
+avionics_dbt:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: avionics.duckdb
+      threads: 4

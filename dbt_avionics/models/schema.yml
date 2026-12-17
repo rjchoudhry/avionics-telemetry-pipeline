@@ -1,0 +1,41 @@
+version: 2
+
+models:
+  - name: stg_telemetry_silver
+    description: "Cleaned, deduplicated avionics telemetry from Silver Parquet."
+    columns:
+      - name: flight_id
+        tests:
+          - not_null
+      - name: seq_num
+        tests:
+          - not_null
+      - name: channel
+        tests:
+          - not_null
+      - name: value
+        tests:
+          - not_null
+
+  - name: mart_flight_channel_summary
+    description: "Aggregated telemetry metrics per flight and sensor channel."
+    columns:
+      - name: flight_id
+        tests:
+          - not_null
+      - name: channel
+        tests:
+          - not_null
+      - name: valid_sample_count
+        tests:
+          - not_null
+
+  - name: mart_quarantine_audit
+    description: "Counts of quarantined records broken down by date, channel, and reason."
+    columns:
+      - name: quarantine_reason
+        tests:
+          - not_null
+      - name: quarantine_count
+        tests:
+          - not_null
